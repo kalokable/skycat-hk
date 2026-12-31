@@ -438,7 +438,7 @@ for (let i = 0; i < rainCount; i++) {
 rainGeo.setAttribute('position', new THREE.BufferAttribute(rainPos, 3));
 const rainLines = new THREE.LineSegments(
   rainGeo,
-  new THREE.LineBasicMaterial({ color: 0xc2dfff, transparent: true, opacity: 0.34, depthWrite: false })
+  new THREE.LineBasicMaterial({ color: 0xc2dfff, transparent: true, opacity: 0.22, depthWrite: false })
 );
 scene.add(rainLines);
 
@@ -561,14 +561,14 @@ function enterFlightMode() {
   bloomPass.strength = TIME_PRESETS[state.timeKey].bloom * 0.85;
   flightCatLight.intensity = 2.6;
 
-  // Launch right above the Kowloon rooftop facing south over Victoria Harbour!
-  flight.pos.copy(hkMap.launchPos);
+  // Launch right above the Kowloon waterfront facing south over Victoria Harbour!
+  flight.pos.set(0, 21, -44);
   flight.yaw = 0; // +Z toward IFC / BOC / Peak
-  flight.speed = 18;
-  flight.vy = 2;
+  flight.speed = 6.5;
+  flight.vy = 0;
   flight.roll = 0;
   flight.pitch = 0;
-  flight.boostTimer = 0.6;
+  flight.boostTimer = 0;
   flight.boostCooldown = 0;
   flight.camYawOffset = 0;
   flight.fishCount = 0;
@@ -846,7 +846,7 @@ function updateFlight(t, dt) {
 
   // Smooth steering & gentle auto-cruise so exploring HK feels effortless!
   flight.yaw -= turn * 1.55 * dt;
-  const targetSpd = boosting ? 42 : (Math.abs(throttle) > 0.08 ? 14 + throttle * 16 : 11.5);
+  const targetSpd = boosting ? 42 : (Math.abs(throttle) > 0.08 ? 12 + throttle * 18 : 8.0);
   flight.speed += (targetSpd - flight.speed) * Math.min(1, dt * 4.5);
 
   const targetVy = climbing ? 16 : (diving ? -14 : 0);

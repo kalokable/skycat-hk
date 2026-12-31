@@ -322,12 +322,18 @@ export function buildHKMap() {
   bocSpire.position.set(4.5, 92, 4.5); boc.add(bocSpire);
   // Crisp glowing diagonal X ribs matching iconic I.M. Pei design
   for (let lv = 14; lv <= 68; lv += 18) {
-    const d1 = new THREE.Mesh(new THREE.BoxGeometry(20.5, 0.65, 0.65), matCyan);
-    d1.position.set(0, lv, -9.8); d1.rotation.z = 0.68; boc.add(d1);
-    const d2 = new THREE.Mesh(new THREE.BoxGeometry(20.5, 0.65, 0.65), matCyan);
-    d2.position.set(0, lv, -9.8); d2.rotation.z = -0.68; boc.add(d2);
-    const ring = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.5, 20.6), new THREE.MeshBasicMaterial({ color: 0x8beeff, wireframe: true }));
-    ring.position.set(0, lv, 0); boc.add(ring);
+    const d1 = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.55, 0.45), matCyan);
+    d1.position.set(0, lv, -9.85); d1.rotation.z = 0.68; boc.add(d1);
+    const d2 = new THREE.Mesh(new THREE.BoxGeometry(20.6, 0.55, 0.45), matCyan);
+    d2.position.set(0, lv, -9.85); d2.rotation.z = -0.68; boc.add(d2);
+    const barF = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.36, 0.36), matCyan);
+    barF.position.set(0, lv, -9.85); boc.add(barF);
+    const barB = new THREE.Mesh(new THREE.BoxGeometry(20.4, 0.36, 0.36), matCyan);
+    barB.position.set(0, lv, 9.85); boc.add(barB);
+    const barL = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 20.4), matCyan);
+    barL.position.set(-9.85, lv, 0); boc.add(barL);
+    const barR = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.36, 20.4), matCyan);
+    barR.position.set(9.85, lv, 0); boc.add(barR);
   }
   group.add(boc);
 
@@ -340,13 +346,14 @@ export function buildHKMap() {
   const legR = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.65, 16, 8), wheelStandMat);
   legR.position.set(3.2, -6.5, 2.2); legR.rotation.z = 0.22; wheelGroup.add(legR);
   const wheelRim = new THREE.Group();
-  wheelRim.add(new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.42, 8, 32), new THREE.MeshBasicMaterial({ color: 0xa6f3ff, toneMapped: false })));
+  wheelRim.add(new THREE.Mesh(new THREE.TorusGeometry(11.5, 0.26, 10, 40), new THREE.MeshBasicMaterial({ color: 0xa6f3ff, toneMapped: false })));
+  const podGeo = new THREE.SphereGeometry(0.62, 10, 8);
   for (let i = 0; i < 16; i++) {
     const a = (i / 16) * Math.PI * 2;
-    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.18, 22.8, 0.18), wheelStandMat);
+    const spoke = new THREE.Mesh(new THREE.BoxGeometry(0.12, 22.8, 0.12), wheelStandMat);
     spoke.rotation.z = a;
     wheelRim.add(spoke);
-    const pod = new THREE.Mesh(new THREE.BoxGeometry(1.1, 1.1, 1.1), matGold);
+    const pod = new THREE.Mesh(podGeo, matGold);
     pod.position.set(Math.cos(a) * 11.5, Math.sin(a) * 11.5, 0);
     wheelRim.add(pod);
   }
