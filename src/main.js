@@ -352,13 +352,15 @@ async function buildRooftopEnvironment() {
 
   // Glowing Cantonese Neon Signs framing the Kowloon depth!
   const signL = makeNeonSign('冰室', '#ff5288', true);
-  signL.position.set(-2.12, 0.98, -0.58);
+  signL.position.set(-2.12, 1.18, -0.58);
   signL.rotation.y = 0.58;
+  signL.scale.setScalar(0.70);
   scene.add(signL);
 
   const signR = makeNeonSign('旺角', '#3be6ff', true);
-  signR.position.set(1.42, 1.38, -1.72);
+  signR.position.set(1.26, 1.02, -1.78);
   signR.rotation.y = -0.28;
+  signR.scale.setScalar(0.68);
   scene.add(signR);
 
   // Photorealistic Curved Panoramic Victoria Harbour Backdrop!
