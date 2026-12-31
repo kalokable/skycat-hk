@@ -4578,7 +4578,7 @@ void main() {
 
 			#endif
 
-		}`},a3=class extends b4{constructor(){super(),this.isOutputPass=!0,this.uniforms=gd.clone(i3.uniforms),this.material=new bd({name:i3.name,uniforms:this.uniforms,vertexShader:i3.vertexShader,fragmentShader:i3.fragmentShader}),this._fsQuad=new C4(this.material),this._outputColorSpace=null,this._toneMapping=null}render(e,t,n){this.uniforms.tDiffuse.value=n.texture,this.uniforms.toneMappingExposure.value=e.toneMappingExposure,(this._outputColorSpace!==e.outputColorSpace||this._toneMapping!==e.toneMapping)&&(this._outputColorSpace=e.outputColorSpace,this._toneMapping=e.toneMapping,this.material.defines={},q.getTransfer(this._outputColorSpace)===`srgb`&&(this.material.defines.SRGB_TRANSFER=``),this._toneMapping===1?this.material.defines.LINEAR_TONE_MAPPING=``:this._toneMapping===2?this.material.defines.REINHARD_TONE_MAPPING=``:this._toneMapping===3?this.material.defines.CINEON_TONE_MAPPING=``:this._toneMapping===4?this.material.defines.ACES_FILMIC_TONE_MAPPING=``:this._toneMapping===6?this.material.defines.AGX_TONE_MAPPING=``:this._toneMapping===7?this.material.defines.NEUTRAL_TONE_MAPPING=``:this._toneMapping===5&&(this.material.defines.CUSTOM_TONE_MAPPING=``),this.material.needsUpdate=!0),this.renderToScreen===!0?e.setRenderTarget(null):(e.setRenderTarget(t),this.clear&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil)),this._fsQuad.render(e)}dispose(){this.material.dispose(),this._fsQuad.dispose()}},o3=[{id:`hk_shorthair`,name:`港短`,desc:`橘色虎斑港短 · 坐姿亮綠眼`,file:`./assets/models/tabby-house-cat.glb`,targetH:.96,scaleVec:[1,1,1],rotY:0,headDir:[-.07,1],avgLum:.383,eyeMode:0,wingPos:[0,.36,-.18],wingScale:.56,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`british`,name:`英短`,desc:`圓面厚毛藍灰英短 · 銅金眼`,file:`./assets/models/british-shorthair-cat.glb`,targetH:.94,scaleVec:[1,1,1],rotY:0,headDir:[.01,1],avgLum:.453,eyeMode:2,wingPos:[0,.38,-.2],wingScale:.58,wingTiltX:.24,defaultTint:`#8e9eb3`,hairless:!1},{id:`munchkin`,name:`曼基貓`,desc:`短腿圓身棕白虎斑（幼貓比例）`,file:`./assets/models/realistic-kitten.glb`,targetH:.78,scaleVec:[1.1,.74,1.12],rotY:0,headDir:[-.01,1],avgLum:.359,eyeMode:0,wingPos:[0,.26,-.18],wingScale:.48,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`persian`,name:`波斯貓`,desc:`雪白蓬鬆長毛波斯貓 · 臥姿`,file:`./assets/models/fluffy-persian-cat.glb`,targetH:.74,scaleVec:[1,1,1],rotY:-.78,headDir:[.82,.57],avgLum:.708,eyeMode:3,wingPos:[0,.28,-.18],wingScale:.6,wingTiltX:.28,defaultTint:`#ffffff`,hairless:!1},{id:`siamese`,name:`暹羅貓`,desc:`象牙重點色暹羅貓 · 藍寶石眼`,file:`./assets/models/siamese-cat.glb`,targetH:1.02,scaleVec:[1,1,1],rotY:.16,headDir:[-.17,.98],avgLum:.347,eyeMode:1,wingPos:[0,.4,-.18],wingScale:.58,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`mainecoon`,name:`緬因貓`,desc:`耳毛威武灰棕虎斑緬因貓 · 琥珀眼`,file:`./assets/models/maine-coon-cat.glb`,targetH:1.1,scaleVec:[1,1,1],rotY:-.18,headDir:[.35,.94],avgLum:.077,eyeMode:2,wingPos:[0,.44,-.22],wingScale:.7,wingTiltX:.2,defaultTint:`#ffffff`,hairless:!1},{id:`hairless`,name:`無毛貓`,desc:`灰藍絲滑無毛貓（同源無毛體型）`,file:`./assets/models/sphynx-cat.glb`,targetH:.92,scaleVec:[1.05,.95,1.02],rotY:0,headDir:[0,1],avgLum:.407,eyeMode:0,wingPos:[0,.36,-.2],wingScale:.54,wingTiltX:.22,defaultTint:`#b4bac4`,hairless:!0},{id:`sphynx`,name:`史芬克斯貓`,desc:`粉白大耳褶皺史芬克斯貓`,file:`./assets/models/sphynx-cat.glb`,targetH:1.02,scaleVec:[.96,1.04,1.02],rotY:0,headDir:[0,1],avgLum:.407,eyeMode:0,wingPos:[0,.42,-.2],wingScale:.6,wingTiltX:.2,defaultTint:`#f5ded8`,hairless:!0}],s3=[{id:`original`,name:`原色`,coatMode:0,desc:`保留當前品種原本寫實毛色`,swatch:`linear-gradient(135deg,#e59344,#8f4012)`},{id:`orange_tabby`,name:`橘貓`,coatMode:1,desc:`暖橘底配深橘虎斑紋、白胸口`,swatch:`linear-gradient(135deg,#e08234 45%,#943d14 85%)`},{id:`brown_tabby`,name:`棕色虎斑`,coatMode:2,desc:`栗棕底配深啡虎斑條紋（非豹紋）`,swatch:`linear-gradient(135deg,#8f6645 42%,#2c190f 42%,#2c190f 66%,#8f6645 66%)`},{id:`silver_tabby`,name:`銀虎斑`,coatMode:3,desc:`冷冽銀白底配炭黑虎斑條紋`,swatch:`linear-gradient(135deg,#cbd2da 40%,#232730 40%,#232730 66%,#cbd2da 66%)`},{id:`silver_shaded`,name:`銀影`,coatMode:4,desc:`純白身軀配背／尾漸層銀灰毛尖`,swatch:`linear-gradient(180deg,#525b68 0%,#b8c1cc 45%,#f4f6f9 100%)`},{id:`golden_shaded`,name:`金影`,coatMode:5,desc:`奶白胸腹配背／尾漸層金杏毛尖`,swatch:`linear-gradient(180deg,#945c24 0%,#d99d4c 46%,#fdf2d8 100%)`},{id:`calico`,name:`三花`,coatMode:6,desc:`純白底配鮮橘與炭黑不規則色塊`,swatch:`linear-gradient(135deg,#f0ebe3 34%,#dc6e22 34%,#dc6e22 67%,#1b1a20 67%)`},{id:`point`,name:`重點色`,coatMode:7,desc:`米白身配深啡面具、耳、腳掌同尾`,swatch:`linear-gradient(135deg,#ebe0ce 50%,#332118 50%)`},{id:`tuxedo`,name:`乳牛`,coatMode:8,desc:`亮黑背部頭頂配雪白領巾同白襪`,swatch:`linear-gradient(135deg,#1a1c24 52%,#f2f0eb 52%)`},{id:`blue`,name:`藍灰`,coatMode:9,desc:`深邃霧藍灰絲絨純色`,swatch:`linear-gradient(135deg,#6f7f91,#445160)`},{id:`cocoa`,name:`朱古力`,coatMode:10,desc:`濃郁深啡朱古力絲絨純色`,swatch:`linear-gradient(135deg,#6e442c,#352014)`}],c3=[{id:`white`,name:`純白羽`,color:`#f2eee8`,emissive:`#e8d8c0`,emInt:.08,swatch:`linear-gradient(135deg,#f8f6f2,#c9c3bb)`},{id:`gold`,name:`夕陽金`,color:`#f0c87e`,emissive:`#ffaa44`,emInt:.16,swatch:`linear-gradient(135deg,#f6dda8,#b86c2f)`},{id:`cyan`,name:`霓虹冰藍`,color:`#a8e8f2`,emissive:`#38d2ff`,emInt:.22,swatch:`linear-gradient(135deg,#d6f4fa,#3b789b)`},{id:`dusk`,name:`暮夜灰`,color:`#646b7a`,emissive:`#8878b8`,emInt:.1,swatch:`linear-gradient(135deg,#81899c,#2c313f)`}],l3={sunset:{hdr:`./assets/hdri/twilight_1k.hdr`,bgTex:`./assets/tex/hk_sunset.jpg`,exposure:1,envInt:.78,sunColor:0xffb370,sunInt:2,rimColor:6080767,rimInt:1.25,lanternInt:7.5,bloom:.24,fogColor:2498868},night:{hdr:`./assets/hdri/night_1k.hdr`,bgTex:`./assets/tex/hk_night.jpg`,exposure:.96,envInt:.62,sunColor:9416936,sunInt:.9,rimColor:3729663,rimInt:1.85,lanternInt:11,bloom:.34,fogColor:922658}};function u3(e,{boxMin:t,boxSize:n,headDir:r=[0,1],coatMode:i=0,avgLum:a=.35,eyeMode:o=0,defaultTint:s=`#ffffff`,hairless:c=!1}){let l=new W(r[0],r[1]).normalize(),u=new Y(s),d={uBoxMin:{value:t.clone()},uBoxSize:{value:n.clone().max(new G(.001,.001,.001))},uHeadDir:{value:l},uCoatMode:{value:i},uAvgLum:{value:a},uEyeMode:{value:o},uHairless:{value:+!!c},uDefaultTint:{value:u}};e.userData.coatUniforms=d,e.customProgramCacheKey=()=>`skycat_coat_v2`,e.onBeforeCompile=e=>{Object.assign(e.uniforms,d),e.vertexShader=e.vertexShader.replace(`#include <common>`,`#include <common>
+		}`},a3=class extends b4{constructor(){super(),this.isOutputPass=!0,this.uniforms=gd.clone(i3.uniforms),this.material=new bd({name:i3.name,uniforms:this.uniforms,vertexShader:i3.vertexShader,fragmentShader:i3.fragmentShader}),this._fsQuad=new C4(this.material),this._outputColorSpace=null,this._toneMapping=null}render(e,t,n){this.uniforms.tDiffuse.value=n.texture,this.uniforms.toneMappingExposure.value=e.toneMappingExposure,(this._outputColorSpace!==e.outputColorSpace||this._toneMapping!==e.toneMapping)&&(this._outputColorSpace=e.outputColorSpace,this._toneMapping=e.toneMapping,this.material.defines={},q.getTransfer(this._outputColorSpace)===`srgb`&&(this.material.defines.SRGB_TRANSFER=``),this._toneMapping===1?this.material.defines.LINEAR_TONE_MAPPING=``:this._toneMapping===2?this.material.defines.REINHARD_TONE_MAPPING=``:this._toneMapping===3?this.material.defines.CINEON_TONE_MAPPING=``:this._toneMapping===4?this.material.defines.ACES_FILMIC_TONE_MAPPING=``:this._toneMapping===6?this.material.defines.AGX_TONE_MAPPING=``:this._toneMapping===7?this.material.defines.NEUTRAL_TONE_MAPPING=``:this._toneMapping===5&&(this.material.defines.CUSTOM_TONE_MAPPING=``),this.material.needsUpdate=!0),this.renderToScreen===!0?e.setRenderTarget(null):(e.setRenderTarget(t),this.clear&&e.clear(e.autoClearColor,e.autoClearDepth,e.autoClearStencil)),this._fsQuad.render(e)}dispose(){this.material.dispose(),this._fsQuad.dispose()}},o3=[{id:`hk_shorthair`,name:`港短`,desc:`橘色虎斑港短 · 坐姿亮綠眼`,file:`./assets/models/tabby-house-cat.glb`,targetH:.96,scaleVec:[1,1,1],rotY:0,headDir:[-.07,1],avgLum:.383,eyeMode:0,wingPos:[0,.36,-.18],wingScale:.56,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`british`,name:`英短`,desc:`圓面厚毛藍灰英短 · 銅金眼`,file:`./assets/models/british-shorthair-cat.glb`,targetH:.94,scaleVec:[1,1,1],rotY:0,headDir:[.01,1],avgLum:.453,eyeMode:2,wingPos:[0,.38,-.2],wingScale:.58,wingTiltX:.24,defaultTint:`#8e9eb3`,hairless:!1},{id:`munchkin`,name:`曼基貓`,desc:`短腿圓身棕白虎斑（幼貓比例）`,file:`./assets/models/realistic-kitten.glb`,targetH:.78,scaleVec:[1.1,.74,1.12],rotY:0,headDir:[-.01,1],avgLum:.359,eyeMode:0,wingPos:[0,.26,-.18],wingScale:.48,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`persian`,name:`波斯貓`,desc:`雪白蓬鬆長毛波斯貓 · 臥姿`,file:`./assets/models/fluffy-persian-cat.glb`,targetH:.74,scaleVec:[1,1,1],rotY:-.78,headDir:[.82,.57],avgLum:.708,eyeMode:3,wingPos:[0,.28,-.18],wingScale:.6,wingTiltX:.28,defaultTint:`#ffffff`,hairless:!1},{id:`siamese`,name:`暹羅貓`,desc:`象牙重點色暹羅貓 · 藍寶石眼`,file:`./assets/models/siamese-cat.glb`,targetH:1.02,scaleVec:[1,1,1],rotY:.16,headDir:[-.17,.98],avgLum:.347,eyeMode:1,wingPos:[0,.4,-.18],wingScale:.58,wingTiltX:.22,defaultTint:`#ffffff`,hairless:!1},{id:`mainecoon`,name:`緬因貓`,desc:`耳毛威武灰棕虎斑緬因貓 · 琥珀眼`,file:`./assets/models/maine-coon-cat.glb`,targetH:1.1,scaleVec:[1,1,1],rotY:-.18,headDir:[.35,.94],avgLum:.077,eyeMode:2,wingPos:[0,.44,-.22],wingScale:.7,wingTiltX:.2,defaultTint:`#ffffff`,hairless:!1},{id:`hairless`,name:`無毛貓`,desc:`灰藍絲滑無毛貓（同源無毛體型）`,file:`./assets/models/sphynx-cat.glb`,targetH:.92,scaleVec:[1.05,.95,1.02],rotY:0,headDir:[0,1],avgLum:.407,eyeMode:0,wingPos:[0,.36,-.2],wingScale:.54,wingTiltX:.22,defaultTint:`#b4bac4`,hairless:!0},{id:`sphynx`,name:`史芬克斯貓`,desc:`粉白大耳褶皺史芬克斯貓`,file:`./assets/models/sphynx-cat.glb`,targetH:1.02,scaleVec:[.96,1.04,1.02],rotY:0,headDir:[0,1],avgLum:.407,eyeMode:0,wingPos:[0,.42,-.2],wingScale:.6,wingTiltX:.2,defaultTint:`#f5ded8`,hairless:!0}],s3=[{id:`original`,name:`原色`,coatMode:0,desc:`保留當前品種原本寫實毛色`,swatch:`linear-gradient(135deg,#e59344,#8f4012)`},{id:`orange_tabby`,name:`橘貓`,coatMode:1,desc:`暖橘底配深橘虎斑紋、白胸口`,swatch:`linear-gradient(135deg,#e08234 45%,#943d14 85%)`},{id:`brown_tabby`,name:`棕色虎斑`,coatMode:2,desc:`栗棕底配深啡虎斑條紋（非豹紋）`,swatch:`linear-gradient(135deg,#8f6645 42%,#2c190f 42%,#2c190f 66%,#8f6645 66%)`},{id:`silver_tabby`,name:`銀虎斑`,coatMode:3,desc:`冷冽銀白底配炭黑虎斑條紋`,swatch:`linear-gradient(135deg,#cbd2da 40%,#232730 40%,#232730 66%,#cbd2da 66%)`},{id:`silver_shaded`,name:`銀影`,coatMode:4,desc:`純白身軀配背／尾漸層銀灰毛尖`,swatch:`linear-gradient(180deg,#525b68 0%,#b8c1cc 45%,#f4f6f9 100%)`},{id:`golden_shaded`,name:`金影`,coatMode:5,desc:`奶白胸腹配背／尾漸層金杏毛尖`,swatch:`linear-gradient(180deg,#945c24 0%,#d99d4c 46%,#fdf2d8 100%)`},{id:`calico`,name:`三花`,coatMode:6,desc:`純白底配鮮橘與炭黑不規則色塊`,swatch:`linear-gradient(135deg,#f0ebe3 34%,#dc6e22 34%,#dc6e22 67%,#1b1a20 67%)`},{id:`point`,name:`重點色`,coatMode:7,desc:`米白身配深啡面具、耳、腳掌同尾`,swatch:`linear-gradient(135deg,#ebe0ce 50%,#332118 50%)`},{id:`tuxedo`,name:`乳牛`,coatMode:8,desc:`亮黑背部頭頂配雪白領巾同白襪`,swatch:`linear-gradient(135deg,#1a1c24 52%,#f2f0eb 52%)`},{id:`blue`,name:`藍灰`,coatMode:9,desc:`深邃霧藍灰絲絨純色`,swatch:`linear-gradient(135deg,#6f7f91,#445160)`},{id:`cocoa`,name:`朱古力`,coatMode:10,desc:`濃郁深啡朱古力絲絨純色`,swatch:`linear-gradient(135deg,#6e442c,#352014)`}],c3=[{id:`white`,name:`純白羽`,color:`#f2eee8`,emissive:`#e8d8c0`,emInt:.08,swatch:`linear-gradient(135deg,#f8f6f2,#c9c3bb)`},{id:`gold`,name:`夕陽金`,color:`#f0c87e`,emissive:`#ffaa44`,emInt:.16,swatch:`linear-gradient(135deg,#f6dda8,#b86c2f)`},{id:`cyan`,name:`霓虹冰藍`,color:`#a8e8f2`,emissive:`#38d2ff`,emInt:.22,swatch:`linear-gradient(135deg,#d6f4fa,#3b789b)`},{id:`dusk`,name:`暮夜灰`,color:`#646b7a`,emissive:`#8878b8`,emInt:.1,swatch:`linear-gradient(135deg,#81899c,#2c313f)`}],l3={sunset:{hdr:`./assets/hdri/twilight_1k.hdr`,bgTex:`./assets/tex/hk_sunset.jpg`,exposure:1,envInt:.78,sunColor:0xffb370,sunInt:2,rimColor:6080767,rimInt:1.25,lanternInt:7.5,bloom:.24,fogColor:2498868},night:{hdr:`./assets/hdri/night_1k.hdr`,bgTex:`./assets/tex/hk_night.jpg`,exposure:.96,envInt:.62,sunColor:9416936,sunInt:.9,rimColor:3729663,rimInt:1.85,lanternInt:11,bloom:.34,fogColor:922658}};function u3(e,{boxMin:t,boxSize:n,headDir:r=[0,1],coatMode:i=0,avgLum:a=.35,eyeMode:o=0,defaultTint:s=`#ffffff`,hairless:c=!1}){let l=new W(r[0],r[1]).normalize(),u=new Y(s),d={uBoxMin:{value:t.clone()},uBoxSize:{value:n.clone().max(new G(.001,.001,.001))},uHeadDir:{value:l},uCoatMode:{value:i},uAvgLum:{value:a},uEyeMode:{value:o},uHairless:{value:+!!c},uDefaultTint:{value:u}};e.userData.coatUniforms=d,e.customProgramCacheKey=()=>`skycat_coat_v3`,e.onBeforeCompile=e=>{Object.assign(e.uniforms,d),e.vertexShader=e.vertexShader.replace(`#include <common>`,`#include <common>
         varying vec3 vCatObjPos;
         varying vec3 vCatObjNormal;`).replace(`#include <begin_vertex>`,`#include <begin_vertex>
         vCatObjPos = position;
@@ -4602,34 +4602,12 @@ void main() {
           return pow(max(c, vec3(0.0)), vec3(2.2));
         }
 
-        float scHash(vec3 p) {
-          p = fract(p * 0.3183099 + 0.1);
-          p *= 17.0;
-          return fract(p.x * p.y * p.z * (p.x + p.y + p.z));
-        }
-
-        float scNoise(vec3 x) {
-          vec3 i = floor(x);
-          vec3 f = fract(x);
-          f = f * f * (3.0 - 2.0 * f);
-          return mix(
-            mix(mix(scHash(i + vec3(0,0,0)), scHash(i + vec3(1,0,0)), f.x),
-                mix(scHash(i + vec3(0,1,0)), scHash(i + vec3(1,1,0)), f.x), f.y),
-            mix(mix(scHash(i + vec3(0,0,1)), scHash(i + vec3(1,0,1)), f.x),
-                mix(scHash(i + vec3(0,1,1)), scHash(i + vec3(1,1,1)), f.x), f.y),
-            f.z
-          );
-        }
-
-        float scFbm(vec3 p) {
-          float v = 0.0;
-          float a = 0.5;
-          for (int i = 0; i < 3; i++) {
-            v += a * scNoise(p);
-            p = p * 2.03 + vec3(13.1, 7.7, 5.3);
-            a *= 0.5;
-          }
-          return v;
+        // Ultra-fast smooth organic noise (zero loop / hash overhead on mobile WebGL)
+        float fastOrg(vec3 p) {
+          float a = sin(p.x * 1.7 + sin(p.z * 2.1 + p.y * 1.3));
+          float b = cos(p.y * 2.3 + sin(p.x * 1.9 - p.z * 1.7));
+          float c = sin(p.z * 2.9 + cos(p.x * 2.4 + p.y * 2.0));
+          return clamp((a + b + c) * 0.1667 + 0.5, 0.0, 1.0);
         }`).replace(`#include <map_fragment>`,`#include <map_fragment>
         {
           vec3 orig = diffuseColor.rgb;
@@ -4640,89 +4618,85 @@ void main() {
           float origLum = dot(orig, vec3(0.2126, 0.7152, 0.0722));
           float origLumS = dot(origS, vec3(0.299, 0.587, 0.114));
 
-          // Normalized anatomical coords oriented toward the breed's head direction
           vec3 nPos = (vCatObjPos - uBoxMin) / uBoxSize;
           vec3 centered = vCatObjPos - (uBoxMin + uBoxSize * 0.5);
           float h = clamp(nPos.y, 0.0, 1.0);
           vec2 hDir = normalize(uHeadDir);
           vec2 sDir = vec2(hDir.y, -hDir.x);
           float maxHoriz = max(0.001, max(uBoxSize.x, uBoxSize.z) * 0.5);
-          float fwd = dot(centered.xz, hDir) / maxHoriz;   // -1 tail .. +1 nose
-          float side = dot(centered.xz, sDir) / maxHoriz;  // -1 left .. +1 right
+          float fwd = dot(centered.xz, hDir) / maxHoriz;
+          float side = dot(centered.xz, sDir) / maxHoriz;
 
           vec3 nrm = normalize(vCatObjNormal);
           float up = nrm.y;
           float frontDot = dot(nrm.xz, hDir);
 
-          // Protect eyes and pink nose in the upper front head area
+          // Protect eyes and pink nose in the upper front face region
           float inFaceZone = smoothstep(0.46, 0.62, h) * smoothstep(0.02, 0.30, fwd) * smoothstep(0.0, 0.35, frontDot);
           float isEye = 0.0;
           if (uEyeMode == 0) {
-            // Green / yellow-green eyes (tabby, kitten, sphynx)
             isEye = inFaceZone * smoothstep(0.03, 0.10, origS.g - origS.b) * smoothstep(0.18, 0.34, sat);
             isEye = max(isEye, smoothstep(0.55, 0.68, h) * smoothstep(0.05, 0.14, origS.g - origS.r) * smoothstep(0.20, 0.35, sat));
           } else if (uEyeMode == 1) {
-            // Vivid blue eyes (siamese)
             isEye = smoothstep(0.52, 0.66, h) * smoothstep(0.08, 0.22, origS.b - origS.r) * smoothstep(0.18, 0.36, sat);
           } else if (uEyeMode == 2) {
-            // Copper / amber eyes (british shorthair, maine coon)
             isEye = inFaceZone * smoothstep(0.26, 0.48, sat) * smoothstep(0.08, 0.22, origS.r - origS.b) * smoothstep(0.18, 0.38, origLumS);
           } else if (uEyeMode == 3) {
-            // Dark amber eyes on snow-white persian
             isEye = smoothstep(0.38, 0.56, h) * smoothstep(0.05, 0.32, fwd) * ssRev(0.68, 0.42, origLumS) * smoothstep(0.14, 0.30, sat);
           }
           float isNose = inFaceZone * smoothstep(0.18, 0.36, sat) * smoothstep(0.09, 0.22, origS.r - origS.g) * (1.0 - step(0.88, h)) * smoothstep(0.42, 0.72, frontDot);
           float keepOrig = clamp(max(isEye, isNose * 0.8), 0.0, 1.0);
 
           if (uCoatMode == 0) {
-            // Original authentic breed texture with subtle defaultTint (e.g. cool grey hairless vs pink sphynx)
             diffuseColor.rgb = mix(orig * uDefaultTint, orig, keepOrig);
           } else {
-            // Subtle fur / skin micro-detail lifted cleanly from original luminance (normalized per breed)
             float rel = (origLum + 0.02) / (uAvgLum + 0.02);
             float micro = clamp(mix(1.0, rel, 0.40), 0.64, 1.26);
-            float n1 = scFbm(vec3(side * 3.8, h * 3.4, fwd * 3.8));
-            float n2 = scFbm(vec3(side * 9.5, h * 8.5, fwd * 9.5) + 4.1);
+            float n1 = fastOrg(vec3(side * 2.2, h * 2.0, fwd * 2.2));
+            float n2 = fastOrg(vec3(side * 4.8 + 1.7, h * 4.4, fwd * 4.8 - 2.3));
 
-            // Common tabby stripe mask (mackerel ribs + dorsal spine + forehead M + leg/tail rings)
-            float stripeCoord = fwd * 14.0 + sin(h * 11.0) * 1.15 + n1 * 2.2 + abs(side) * 3.2;
-            float flankStripes = smoothstep(0.28, 0.78, sin(stripeCoord * 1.45) * 0.5 + 0.5);
-            float dorsalLine = ssRev(0.24, 0.03, abs(side)) * ssRev(0.35, -0.05, frontDot);
-            float legRings = ssRev(0.32, 0.08, h) * smoothstep(0.38, 0.78, sin(h * 46.0 + n2 * 2.0) * 0.5 + 0.5);
-            float tailRings = ssRev(-0.32, -0.68, fwd) * smoothstep(0.35, 0.78, sin(fwd * 28.0 + h * 18.0 + n1 * 1.6) * 0.5 + 0.5);
-            float headM = smoothstep(0.68, 0.80, h) * smoothstep(0.18, 0.52, fwd) * smoothstep(0.35, 0.78, sin(side * 24.0 + h * 9.0) * 0.5 + 0.5);
-            float tabbyMask = clamp(max(max(flankStripes * 0.80, dorsalLine * 0.90), max(max(legRings * 0.74, tailRings * 0.86), headM * 0.78)), 0.0, 1.0);
             float softBelly = ssRev(0.18, -0.42, up) * ssRev(0.58, 0.12, h);
             float chestBib = smoothstep(0.20, 0.65, frontDot) * ssRev(0.24, 0.04, abs(side)) * ssRev(0.64, 0.42, h) * smoothstep(0.14, 0.28, h);
             float muzzleLight = smoothstep(0.45, 0.72, fwd) * ssRev(0.22, 0.02, abs(side)) * ssRev(0.64, 0.52, h) * smoothstep(0.40, 0.52, h);
 
             vec3 outSrgb = origS;
 
-            if (uCoatMode == 1) {
-              // 橘貓 (Warm Ginger Orange Tabby)
-              vec3 baseCol = vec3(0.88, 0.54, 0.24);
-              vec3 stripeCol = vec3(0.56, 0.23, 0.08);
-              vec3 creamCol = vec3(0.95, 0.88, 0.76);
-              outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.68 + 0.24 * n2));
-              float lightZone = clamp(softBelly * 0.68 + chestBib * 0.85 + muzzleLight * 0.75 + ssRev(0.12, 0.0, h) * 0.55, 0.0, 1.0);
-              outSrgb = mix(outSrgb, creamCol, lightZone * (1.0 - uHairless * 0.6));
-            } else if (uCoatMode == 2) {
-              // 棕色虎斑 (Rich Chestnut Brown Mackerel Tabby STRIPES — NOT spots!)
-              vec3 baseCol = vec3(0.57, 0.41, 0.27);
-              vec3 stripeCol = vec3(0.16, 0.09, 0.05);
-              vec3 chinCol = vec3(0.84, 0.75, 0.63);
-              outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.76 + 0.22 * n2));
-              float lightZone = clamp(softBelly * 0.55 + chestBib * 0.68 + muzzleLight * 0.70, 0.0, 1.0);
-              outSrgb = mix(outSrgb, chinCol, lightZone * 0.8);
-            } else if (uCoatMode == 3) {
-              // 銀虎斑 (Cool Platinum-Silver Tabby with Charcoal Stripes)
-              vec3 baseCol = vec3(0.76, 0.79, 0.83);
-              vec3 stripeCol = vec3(0.13, 0.15, 0.19);
-              vec3 paleCol = vec3(0.91, 0.93, 0.95);
-              outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.76 + 0.22 * n2));
-              outSrgb = mix(outSrgb, paleCol, clamp(chestBib * 0.6 + muzzleLight * 0.6 + softBelly * 0.5, 0.0, 1.0));
+            if (uCoatMode <= 3) {
+              // Mackerel tabby stripe mask (rib stripes + dorsal line + forehead M + leg/tail rings)
+              float stripeCoord = fwd * 14.0 + sin(h * 11.0) * 1.15 + n1 * 2.1 + abs(side) * 3.0;
+              float flankStripes = smoothstep(0.28, 0.78, sin(stripeCoord * 1.45) * 0.5 + 0.5);
+              float dorsalLine = ssRev(0.24, 0.03, abs(side)) * ssRev(0.35, -0.05, frontDot);
+              float legRings = ssRev(0.32, 0.08, h) * smoothstep(0.38, 0.78, sin(h * 46.0 + n2 * 2.0) * 0.5 + 0.5);
+              float tailRings = ssRev(-0.32, -0.68, fwd) * smoothstep(0.35, 0.78, sin(fwd * 28.0 + h * 18.0 + n1 * 1.6) * 0.5 + 0.5);
+              float headM = smoothstep(0.68, 0.80, h) * smoothstep(0.18, 0.52, fwd) * smoothstep(0.35, 0.78, sin(side * 24.0 + h * 9.0) * 0.5 + 0.5);
+              float tabbyMask = clamp(max(max(flankStripes * 0.80, dorsalLine * 0.90), max(max(legRings * 0.74, tailRings * 0.86), headM * 0.78)), 0.0, 1.0);
+
+              if (uCoatMode == 1) {
+                // 橘貓
+                vec3 baseCol = vec3(0.88, 0.54, 0.24);
+                vec3 stripeCol = vec3(0.56, 0.23, 0.08);
+                vec3 creamCol = vec3(0.95, 0.88, 0.76);
+                outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.68 + 0.24 * n2));
+                float lightZone = clamp(softBelly * 0.68 + chestBib * 0.85 + muzzleLight * 0.75 + ssRev(0.12, 0.0, h) * 0.55, 0.0, 1.0);
+                outSrgb = mix(outSrgb, creamCol, lightZone * (1.0 - uHairless * 0.6));
+              } else if (uCoatMode == 2) {
+                // 棕色虎斑 (rich chestnut brown with dark espresso STRIPES — NOT spots)
+                vec3 baseCol = vec3(0.57, 0.41, 0.27);
+                vec3 stripeCol = vec3(0.15, 0.09, 0.05);
+                vec3 chinCol = vec3(0.84, 0.75, 0.63);
+                outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.78 + 0.20 * n2));
+                float lightZone = clamp(softBelly * 0.55 + chestBib * 0.68 + muzzleLight * 0.70, 0.0, 1.0);
+                outSrgb = mix(outSrgb, chinCol, lightZone * 0.8);
+              } else {
+                // 銀虎斑
+                vec3 baseCol = vec3(0.76, 0.79, 0.83);
+                vec3 stripeCol = vec3(0.13, 0.15, 0.19);
+                vec3 paleCol = vec3(0.91, 0.93, 0.95);
+                outSrgb = mix(baseCol, stripeCol, tabbyMask * (0.78 + 0.20 * n2));
+                outSrgb = mix(outSrgb, paleCol, clamp(chestBib * 0.6 + muzzleLight * 0.6 + softBelly * 0.5, 0.0, 1.0));
+              }
             } else if (uCoatMode == 4) {
-              // 銀影 (TRUE Silver Shaded: Snow-white body + graduated silver-charcoal dorsal tipping!)
+              // 銀影 (Silver Shaded: white body + charcoal-silver dorsal/ear/tail tipping)
               vec3 whiteCol = vec3(0.95, 0.96, 0.98);
               vec3 tipCol = vec3(0.28, 0.32, 0.39);
               float dorsal = smoothstep(-0.08, 0.72, up) * smoothstep(0.20, 0.62, h);
@@ -4730,11 +4704,11 @@ void main() {
               float earTip = smoothstep(0.80, 0.95, h);
               float flankDust = smoothstep(0.30, 0.86, h) * (1.0 - smoothstep(0.35, 0.82, frontDot)) * 0.56;
               float shade = clamp(max(max(dorsal * 0.88, tailTip * 0.82), max(earTip * 0.76, flankDust)), 0.0, 1.0);
-              shade *= smoothstep(0.12, 0.90, 0.45 + n2 * 0.75);
+              shade *= smoothstep(0.12, 0.90, 0.45 + n2 * 0.70);
               shade *= (1.0 - clamp(chestBib + softBelly, 0.0, 1.0) * 0.92);
               outSrgb = mix(whiteCol, tipCol, shade * 0.90);
             } else if (uCoatMode == 5) {
-              // 金影 (TRUE Golden Shaded: Cream-ivory belly/chest + luminous warm apricot-gold tipping!)
+              // 金影 (Golden Shaded: cream belly/chest + warm apricot-gold dorsal/ear/tail tipping)
               vec3 creamCol = vec3(0.99, 0.95, 0.86);
               vec3 midGold = vec3(0.86, 0.61, 0.28);
               vec3 deepGold = vec3(0.56, 0.34, 0.12);
@@ -4743,24 +4717,24 @@ void main() {
               float earTip = smoothstep(0.80, 0.95, h);
               float flankGold = smoothstep(0.26, 0.85, h) * (1.0 - smoothstep(0.35, 0.85, frontDot)) * 0.64;
               float shade = clamp(max(max(dorsal * 0.92, tailTip * 0.85), max(earTip * 0.80, flankGold)), 0.0, 1.0);
-              shade *= smoothstep(0.10, 0.90, 0.48 + n2 * 0.72);
+              shade *= smoothstep(0.10, 0.90, 0.48 + n2 * 0.68);
               shade *= (1.0 - clamp(chestBib + softBelly, 0.0, 1.0) * 0.90);
               vec3 goldCol = mix(midGold, deepGold, smoothstep(0.45, 0.95, shade));
               outSrgb = mix(creamCol, goldCol, shade);
             } else if (uCoatMode == 6) {
-              // 三花 (Calico: Crisp white base + distinct orange & jet-black patches)
+              // 三花 (Calico)
               vec3 whiteCol = vec3(0.94, 0.92, 0.88);
               vec3 orgCol = vec3(0.86, 0.42, 0.13);
               vec3 blkCol = vec3(0.10, 0.10, 0.12);
-              float pOrg = scFbm(vec3(side * 2.2 + 1.3, h * 2.4, fwd * 2.1 - 0.7));
-              float pBlk = scFbm(vec3(side * 2.3 - 2.1, h * 2.2 + 1.5, fwd * 2.3 + 1.9));
+              float pOrg = fastOrg(vec3(side * 1.9 + 1.1, h * 2.1, fwd * 1.8 - 0.6));
+              float pBlk = fastOrg(vec3(side * 2.0 - 2.3, h * 1.9 + 1.4, fwd * 2.0 + 1.7));
               float underWhite = clamp(softBelly * 0.85 + chestBib * 0.95 + muzzleLight * 0.80 + ssRev(0.14, 0.02, h) * 0.85, 0.0, 1.0);
               float topMask = smoothstep(0.12, 0.40, h) * (1.0 - underWhite);
               outSrgb = whiteCol;
-              outSrgb = mix(outSrgb, orgCol, smoothstep(0.46, 0.55, pOrg) * topMask);
-              outSrgb = mix(outSrgb, blkCol, smoothstep(0.50, 0.58, pBlk) * topMask);
+              outSrgb = mix(outSrgb, orgCol, smoothstep(0.48, 0.56, pOrg) * topMask);
+              outSrgb = mix(outSrgb, blkCol, smoothstep(0.55, 0.63, pBlk) * topMask);
             } else if (uCoatMode == 7) {
-              // 重點色 (Colourpoint: Ivory cream body + smooth dark seal-brown face, ears, paws & tail)
+              // 重點色 (Colourpoint)
               vec3 bodyCol = vec3(0.91, 0.86, 0.77);
               vec3 sealCol = vec3(0.20, 0.13, 0.09);
               float faceMask = smoothstep(0.14, 0.58, fwd) * smoothstep(0.44, 0.66, h) * smoothstep(-0.12, 0.52, frontDot);
@@ -4770,7 +4744,7 @@ void main() {
               float pt = clamp(max(max(faceMask * 0.96, ears * 0.96), max(paws * 0.88, tail * 0.96)), 0.0, 1.0);
               outSrgb = mix(bodyCol, sealCol, pt);
             } else if (uCoatMode == 8) {
-              // 乳牛 (Tuxedo: Jet black back/head/flanks + clean white chest bib, belly, muzzle, paws)
+              // 乳牛 (Tuxedo)
               vec3 blkCol = vec3(0.10, 0.11, 0.14);
               vec3 whtCol = vec3(0.94, 0.93, 0.90);
               float whiteMask = clamp(max(
@@ -4779,13 +4753,13 @@ void main() {
               ), 0.0, 1.0);
               outSrgb = mix(blkCol, whtCol, smoothstep(0.32, 0.58, whiteMask));
             } else if (uCoatMode == 9) {
-              // 藍灰 (Rich British / Russian Blue-Gray velvet solid)
+              // 藍灰
               vec3 baseCol = vec3(0.38, 0.44, 0.52);
               vec3 silverEdge = vec3(0.54, 0.60, 0.68);
               float sheen = clamp(smoothstep(0.2, 0.9, up) * 0.45 + (n2 - 0.5) * 0.25, 0.0, 1.0);
               outSrgb = mix(baseCol, silverEdge, sheen * 0.65);
             } else if (uCoatMode == 10) {
-              // 朱古力 (Deep warm Burmese / Havana dark chocolate brown)
+              // 朱古力
               vec3 baseCol = vec3(0.30, 0.18, 0.12);
               vec3 warmMid = vec3(0.46, 0.29, 0.19);
               float sheen = clamp(smoothstep(0.15, 0.85, up) * 0.4 + (n2 - 0.5) * 0.2, 0.0, 1.0);
