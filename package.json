@@ -1,0 +1,17 @@
+{
+  "name": "skycat-slice",
+  "version": "1.0.0",
+  "description": "SkyCat HK Vertical Slice — Stray-inspired photorealistic Kowloon rooftop with real sculpted CC0 GLB cats, feathered wings, Poly Haven PBR textures & HDRI lighting",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0"
+  }
+}
