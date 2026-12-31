@@ -9,6 +9,7 @@ import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 
 import { BREEDS, COATS, WING_TINTS, TIME_PRESETS } from './data.js';
+import { applyCoatShader } from './coatShader.js';
 import { AudioFX } from './audio.js';
 
 const loaderFill = document.getElementById('loaderFill');
@@ -467,18 +468,50 @@ for (let i = 0; i < 8; i++) {
 }
 
 // ===== LOAD & MOUNT REAL SCULPTED CC0 CAT + FEATHERED WINGS =====
+let heroReqId = 0;
+let activeBreedId = null;
+let activeCatMaterials = [];
+let activeWingMaterials = [];
+
+function updateCoatUniforms() {
+  const coat = COATS[state.coatIdx];
+  activeCatMaterials.forEach(mat => {
+    if (mat.userData && mat.userData.coatUniforms) {
+      mat.userData.coatUniforms.uCoatMode.value = coat.coatMode;
+    }
+  });
+}
+
+function updateWingColors() {
+  const wing = WING_TINTS[state.wingIdx];
+  activeWingMaterials.forEach(mat => {
+    mat.color.set(wing.color);
+    mat.emissive = new THREE.Color(wing.emissive);
+    mat.emissiveIntensity = wing.emInt;
+  });
+}
+
 async function rebuildHeroCat() {
+  const reqId = ++heroReqId;
   const breed = BREEDS[state.breedIdx];
   const coat = COATS[state.coatIdx];
   const wing = WING_TINTS[state.wingIdx];
   document.getElementById('breedDesc').textContent = breed.desc;
   document.getElementById('coatDesc').textContent = coat.desc;
 
-  const modelUrl = (coat.useModel && coat.id !== 'original') ? coat.useModel : breed.file;
+  // Fast path: same breed already mounted — instant 0ms uniform update!
+  if (state.activeCatGroup && activeBreedId === breed.id) {
+    updateCoatUniforms();
+    updateWingColors();
+    return;
+  }
+
   const [catRaw, wingsRaw] = await Promise.all([
-    loadGLB(modelUrl),
+    loadGLB(breed.file),
     loadGLB('./assets/models/white-angel-wings.glb')
   ]);
+  // Abort if user switched again while GLBs were still downloading!
+  if (reqId !== heroReqId) return;
 
   if (state.activeCatGroup) scene.remove(state.activeCatGroup);
 
@@ -487,14 +520,29 @@ async function rebuildHeroCat() {
   hero.rotation.y = breed.rotY + 0.22;
 
   const catObj = groundAndNormalize(catRaw, breed.targetH, breed.scaleVec);
-  // Subtle PBR coat tinting & velvet fur/hairless sheen
-  const tintColor = new THREE.Color(coat.tint);
+  const nextCatMats = [];
   catObj.traverse(n => {
     if (n.isMesh && n.material && n.material.isMeshStandardMaterial) {
-      if (coat.id !== 'original') n.material.color.multiply(tintColor);
+      n.geometry.computeBoundingBox();
+      const bb = n.geometry.boundingBox;
+      const boxMin = bb.min.clone();
+      const boxSize = new THREE.Vector3();
+      bb.getSize(boxSize);
+
       n.material.roughness = breed.hairless ? 0.54 : 0.78;
       n.material.metalness = 0.0;
       n.material.envMapIntensity = breed.hairless ? 1.15 : 0.72;
+      applyCoatShader(n.material, {
+        boxMin,
+        boxSize,
+        headDir: breed.headDir || [0, 1],
+        coatMode: coat.coatMode,
+        avgLum: breed.avgLum ?? 0.35,
+        eyeMode: breed.eyeMode ?? 0,
+        defaultTint: breed.defaultTint || '#ffffff',
+        hairless: Boolean(breed.hairless)
+      });
+      nextCatMats.push(n.material);
     }
   });
   hero.add(catObj);
@@ -504,12 +552,14 @@ async function rebuildHeroCat() {
   wingsPivot.position.set(...breed.wingPos);
   wingsPivot.rotation.x = breed.wingTiltX;
   const wingsObj = groundAndNormalize(wingsRaw, breed.wingScale * 1.38);
+  const nextWingMats = [];
   wingsObj.traverse(n => {
     if (n.isMesh && n.material && n.material.isMeshStandardMaterial) {
       n.material.color.set(wing.color);
       n.material.emissive = new THREE.Color(wing.emissive);
       n.material.emissiveIntensity = wing.emInt;
       n.material.roughness = 0.62;
+      nextWingMats.push(n.material);
     }
   });
   // Seat wing base right on shoulder blades (no hovering behind ears!)
@@ -520,6 +570,9 @@ async function rebuildHeroCat() {
   scene.add(hero);
   state.activeCatGroup = hero;
   state.activeWings = wingsPivot;
+  activeBreedId = breed.id;
+  activeCatMaterials = nextCatMats;
+  activeWingMaterials = nextWingMats;
 }
 
 // ===== UI WIRING =====
@@ -529,7 +582,6 @@ BREEDS.forEach((b, i) => {
   btn.type = 'button'; btn.className = 'breed-btn'; btn.textContent = b.name;
   btn.onclick = () => {
     state.breedIdx = i;
-    state.coatIdx = 0; // reset to breed's authentic original sculpted coat texture!
     syncUI(); rebuildHeroCat();
   };
   breedGrid.appendChild(btn);
