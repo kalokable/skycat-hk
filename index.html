@@ -3,21 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>飛貓遊香港 — Stray 風格 3D 寫實概念版 (Vertical Slice)</title>
+  <title>飛貓遊香港 — SkyCat HK</title>
   <meta name="screen-orientation" content="landscape" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='50' font-size='48'>🐈</text></svg>" />
-  <script type="module" crossorigin src="./assets/index-BcBSwDey.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DX5xem9V.css">
+  <script type="module" crossorigin src="./assets/index-Cs3aHaJE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Dp22ALuB.css">
 </head>
 <body>
   <canvas id="sceneCanvas"></canvas>
   <div id="vignette"></div>
 
-  <!-- Clean Loading Overlay while GLBs + HDRI stream -->
+  <!-- Loading Overlay -->
   <div id="loadingOverlay">
     <div class="loader-box">
       <div class="loader-title">飛貓遊香港</div>
-      <div class="loader-sub">正在載入寫實 3D 貓貓、九龍天台同 HDRI 光影…</div>
+      <div class="loader-sub">正在載入寫實 3D 貓貓、九龍天台同維港地圖…</div>
       <div class="loader-track"><div id="loaderFill"></div></div>
       <div id="loaderText" class="loader-status">初始化中</div>
     </div>
@@ -25,15 +25,29 @@
 
   <div id="meowPopup" class="hidden">喵～</div>
 
+  <!-- Landmark discovery toast (flight mode) -->
+  <div id="landmarkToast" class="hidden">
+    <div id="landmarkName" class="lm-name"></div>
+    <div id="landmarkSub" class="lm-sub"></div>
+  </div>
+
   <!-- Top Panoramic Header -->
   <header class="topbar">
-    <div class="brand">
-      <h1>飛貓遊香港</h1>
-      <p>SkyCat HK · Vertical Slice（寫實天台實機展示）</p>
+    <div class="brand-wrap">
+      <button id="btnBackRoof" class="back-btn hidden" type="button">← 返回天台</button>
+      <div id="brandBlock" class="brand">
+        <h1>飛貓遊香港</h1>
+        <p>SkyCat HK · 寫實天台 × 維港自由飛翔</p>
+      </div>
+      <div id="flightStats" class="flight-stats hidden">
+        <span class="stat-pill">景點 <b id="statLandmarks">0/8</b></span>
+        <span class="stat-pill">小魚 <b id="statFish">0/12</b></span>
+        <span class="stat-pill">光環 <b id="statRings">0/10</b></span>
+      </div>
     </div>
 
     <div class="top-controls">
-      <div class="pill-group" role="group" aria-label="鏡頭角度">
+      <div id="camGroup" class="pill-group" role="group" aria-label="鏡頭角度">
         <button class="pill-btn active" data-cam="hero" type="button">全景</button>
         <button class="pill-btn" data-cam="close" type="button">特寫</button>
         <button class="pill-btn" data-cam="low" type="button">仰望</button>
@@ -47,8 +61,8 @@
     </div>
   </header>
 
-  <!-- Slim Bottom Horizontal Control Dock -->
-  <aside class="dock">
+  <!-- Rooftop Creator Bottom Horizontal Dock -->
+  <aside id="creatorDock" class="dock">
     <div class="dock-section">
       <div class="dock-label"><span>品種</span><span id="breedDesc" class="dock-cap"></span></div>
       <div id="breedGrid" class="breed-grid"></div>
@@ -57,7 +71,7 @@
     <div class="dock-sep"></div>
 
     <div class="dock-section dock-coats">
-      <div class="dock-label"><span>毛色／花紋</span><span id="coatDesc" class="dock-cap"></span></div>
+      <div class="dock-label"><span>毛色</span><span id="coatDesc" class="dock-cap"></span></div>
       <div id="coatGrid" class="coat-grid"></div>
     </div>
 
@@ -71,10 +85,38 @@
     <div class="dock-sep"></div>
 
     <div class="dock-actions">
-      <button id="btnToggleWings" class="act-btn" type="button">展翅</button>
-      <button id="btnMeow" class="act-btn act-gold" type="button">喵叫</button>
+      <button id="btnToggleWings" class="act-btn active" type="button">展翅</button>
+      <button id="btnMeow" class="act-btn" type="button">喵叫</button>
+      <button id="btnFly" class="act-btn act-gold" type="button">起飛遊香港</button>
     </div>
   </aside>
+
+  <!-- Landscape Mobile Flight HUD (shown in flight mode) -->
+  <div id="flightHud" class="flight-hud hidden">
+    <!-- Left Thumb Virtual Joystick -->
+    <div id="joystickZone" class="joystick-zone" aria-label="方向搖桿">
+      <div id="joystickBase" class="joystick-base">
+        <div class="joy-ring"></div>
+        <div id="joystickKnob" class="joystick-knob"></div>
+      </div>
+      <div class="joy-hint">拖動轉向 · 前進</div>
+    </div>
+
+    <!-- Bottom Center Subtle Speed / Altitude Readout -->
+    <div class="flight-telemetry">
+      <span id="telAlt">高 17m</span>
+      <span class="tel-sep">·</span>
+      <span id="telSpd">巡航</span>
+    </div>
+
+    <!-- Right Thumb Ergonomic Action Arc -->
+    <div class="right-arc">
+      <button id="btnDive" class="touch-btn touch-sm" type="button">↓<span>下降</span></button>
+      <button id="btnClimb" class="touch-btn touch-lg" type="button">↑<span>爬升</span></button>
+      <button id="btnBoost" class="touch-btn touch-gold" type="button">⚡<span>衝刺</span></button>
+      <button id="btnFlyMeow" class="touch-btn touch-meow" type="button">喵</button>
+    </div>
+  </div>
 
 </body>
 </html>
