@@ -73,7 +73,7 @@ export function applyCoatShader(material, {
         }
 
         vec3 srgb2lin(vec3 c) {
-          return pow(max(c, vec3(0.0)), vec3(2.2));
+          return pow(max(c, vec3(0.0001)), vec3(2.2));
         }
 
         // Ultra-fast smooth organic noise (zero loop / hash overhead on mobile WebGL)
@@ -89,7 +89,7 @@ export function applyCoatShader(material, {
         `#include <map_fragment>
         {
           vec3 orig = diffuseColor.rgb;
-          vec3 origS = pow(max(orig, vec3(0.0)), vec3(1.0 / 2.2));
+          vec3 origS = pow(max(orig, vec3(0.0001)), vec3(1.0 / 2.2));
           float maxC = max(origS.r, max(origS.g, origS.b));
           float minC = min(origS.r, min(origS.g, origS.b));
           float sat = (maxC > 0.001) ? (maxC - minC) / maxC : 0.0;
@@ -110,11 +110,12 @@ export function applyCoatShader(material, {
           float frontDot = dot(nrm.xz, hDir);
 
           // Protect eyes and pink nose in the upper front face region
-          float inFaceZone = smoothstep(0.46, 0.62, h) * smoothstep(0.02, 0.30, fwd) * smoothstep(0.0, 0.35, frontDot);
+          float inFaceZone = smoothstep(0.48, 0.62, h) * smoothstep(0.05, 0.30, fwd) * smoothstep(0.05, 0.38, frontDot);
           float isEye = 0.0;
           if (uEyeMode == 0) {
-            isEye = inFaceZone * smoothstep(0.03, 0.10, origS.g - origS.b) * smoothstep(0.18, 0.34, sat);
-            isEye = max(isEye, smoothstep(0.55, 0.68, h) * smoothstep(0.05, 0.14, origS.g - origS.r) * smoothstep(0.20, 0.35, sat));
+            // Strict green iris check so warm brown/tan fur around kitten face never leaks
+            isEye = inFaceZone * smoothstep(0.06, 0.14, origS.g - origS.b) * smoothstep(-0.02, 0.05, origS.g - origS.r) * smoothstep(0.20, 0.36, sat);
+            isEye = max(isEye, smoothstep(0.56, 0.68, h) * smoothstep(0.05, 0.14, origS.g - origS.r) * smoothstep(0.22, 0.36, sat));
           } else if (uEyeMode == 1) {
             isEye = smoothstep(0.52, 0.66, h) * smoothstep(0.08, 0.22, origS.b - origS.r) * smoothstep(0.18, 0.36, sat);
           } else if (uEyeMode == 2) {
@@ -122,7 +123,7 @@ export function applyCoatShader(material, {
           } else if (uEyeMode == 3) {
             isEye = smoothstep(0.38, 0.56, h) * smoothstep(0.05, 0.32, fwd) * ssRev(0.68, 0.42, origLumS) * smoothstep(0.14, 0.30, sat);
           }
-          float isNose = inFaceZone * smoothstep(0.18, 0.36, sat) * smoothstep(0.09, 0.22, origS.r - origS.g) * (1.0 - step(0.88, h)) * smoothstep(0.42, 0.72, frontDot);
+          float isNose = inFaceZone * smoothstep(0.22, 0.38, sat) * smoothstep(0.11, 0.24, origS.r - origS.g) * (1.0 - step(0.84, h)) * smoothstep(0.45, 0.72, frontDot);
           float keepOrig = clamp(max(isEye, isNose * 0.8), 0.0, 1.0);
 
           if (uCoatMode == 0) {
@@ -134,20 +135,21 @@ export function applyCoatShader(material, {
             float n2 = fastOrg(vec3(side * 4.8 + 1.7, h * 4.4, fwd * 4.8 - 2.3));
 
             float softBelly = ssRev(0.18, -0.42, up) * ssRev(0.58, 0.12, h);
-            float chestBib = smoothstep(0.20, 0.65, frontDot) * ssRev(0.24, 0.04, abs(side)) * ssRev(0.64, 0.42, h) * smoothstep(0.14, 0.28, h);
-            float muzzleLight = smoothstep(0.45, 0.72, fwd) * ssRev(0.22, 0.02, abs(side)) * ssRev(0.64, 0.52, h) * smoothstep(0.40, 0.52, h);
+            float chestBib = smoothstep(0.20, 0.65, frontDot) * ssRev(0.24, 0.04, abs(side)) * ssRev(0.66, 0.42, h) * smoothstep(0.14, 0.28, h);
+            float muzzleLight = smoothstep(0.35, 0.66, fwd) * ssRev(0.24, 0.02, abs(side)) * ssRev(0.70, 0.56, h) * smoothstep(0.42, 0.54, h);
 
             vec3 outSrgb = origS;
 
             if (uCoatMode <= 3) {
               // Mackerel tabby stripe mask (rib stripes + dorsal line + forehead M + leg/tail rings)
-              float stripeCoord = fwd * 14.0 + sin(h * 11.0) * 1.15 + n1 * 2.1 + abs(side) * 3.0;
-              float flankStripes = smoothstep(0.28, 0.78, sin(stripeCoord * 1.45) * 0.5 + 0.5);
+              float stripeCoord = fwd * 14.0 + sin(h * 11.0) * 1.2 + n1 * 2.0 + abs(side) * 3.0;
+              float flankStripes = smoothstep(0.26, 0.74, sin(stripeCoord * 1.55) * 0.5 + 0.5);
               float dorsalLine = ssRev(0.24, 0.03, abs(side)) * ssRev(0.35, -0.05, frontDot);
-              float legRings = ssRev(0.32, 0.08, h) * smoothstep(0.38, 0.78, sin(h * 46.0 + n2 * 2.0) * 0.5 + 0.5);
-              float tailRings = ssRev(-0.32, -0.68, fwd) * smoothstep(0.35, 0.78, sin(fwd * 28.0 + h * 18.0 + n1 * 1.6) * 0.5 + 0.5);
-              float headM = smoothstep(0.68, 0.80, h) * smoothstep(0.18, 0.52, fwd) * smoothstep(0.35, 0.78, sin(side * 24.0 + h * 9.0) * 0.5 + 0.5);
-              float tabbyMask = clamp(max(max(flankStripes * 0.80, dorsalLine * 0.90), max(max(legRings * 0.74, tailRings * 0.86), headM * 0.78)), 0.0, 1.0);
+              float legRings = ssRev(0.36, 0.08, h) * smoothstep(0.34, 0.74, sin(h * 44.0 + n2 * 2.0) * 0.5 + 0.5);
+              float tailRings = ssRev(-0.30, -0.66, fwd) * smoothstep(0.34, 0.74, sin(fwd * 28.0 + h * 18.0 + n1 * 1.6) * 0.5 + 0.5);
+              float headM = smoothstep(0.66, 0.80, h) * smoothstep(0.16, 0.52, fwd) * smoothstep(0.30, 0.72, sin(side * 24.0 + h * 9.0) * 0.5 + 0.5);
+              float chestNecklace = smoothstep(0.28, 0.62, frontDot) * smoothstep(0.42, 0.58, h) * ssRev(0.68, 0.56, h) * smoothstep(0.35, 0.72, sin(h * 38.0 + abs(side) * 8.0) * 0.5 + 0.5);
+              float tabbyMask = clamp(max(max(flankStripes * 0.84, dorsalLine * 0.90), max(max(legRings * 0.80, tailRings * 0.88), max(headM * 0.84, chestNecklace * 0.68))), 0.0, 1.0);
 
               if (uCoatMode == 1) {
                 // 橘貓
